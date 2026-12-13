@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>JanelaBanca</class>
+ <widget class="QMainWindow" name="JanelaBanca">
+  <property name="windowTitle"><string>Banca da Dona Lúcia</string></property>
+  <property name="minimumSize"><size><width>1000</width><height>650</height></size></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="layout_principal">
+    <property name="spacing"><number>12</number></property>
+    <property name="leftMargin"><number>12</number></property><property name="topMargin"><number>12</number></property><property name="rightMargin"><number>12</number></property><property name="bottomMargin"><number>12</number></property>
+    <item>
+     <widget class="QFrame" name="menu_lateral">
+      <property name="minimumSize"><size><width>190</width><height>0</height></size></property><property name="maximumSize"><size><width>210</width><height>16777215</height></size></property><property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+      <layout class="QVBoxLayout" name="layout_menu">
+       <item><widget class="QLabel" name="lbl_logo"><property name="minimumSize"><size><width>150</width><height>110</height></size></property><property name="alignment"><set>Qt::AlignCenter</set></property><property name="text"><string>BANCA\nDA DONA LÚCIA</string></property></widget></item>
+       <item><widget class="QPushButton" name="btn_menu_inicio"><property name="text"><string>Início</string></property></widget></item>
+       <item><widget class="QPushButton" name="btn_menu_produtos"><property name="text"><string>Produtos</string></property></widget></item>
+       <item><widget class="QPushButton" name="btn_menu_vendas"><property name="text"><string>Vendas</string></property></widget></item>
+       <item><spacer name="spacer_menu"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+       <item><widget class="QLabel" name="lbl_feirante"><property name="text"><string>Feirante: Dona Lúcia</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stk_paginas">
+      <property name="currentIndex"><number>0</number></property>
+      <widget class="QWidget" name="pagina_inicio">
+       <layout class="QVBoxLayout" name="layout_inicio">
+        <item><widget class="QLabel" name="lbl_boas_vindas"><property name="text"><string>Bem-vinda à banca!</string></property></widget></item>
+        <item><widget class="QLabel" name="titulo_resumo"><property name="text"><string>Resumo da banca</string></property></widget></item>
+        <item><layout class="QHBoxLayout" name="layout_cards">
+         <item><widget class="QFrame" name="card_produtos"><property name="frameShape"><enum>QFrame::StyledPanel</enum></property><layout class="QVBoxLayout" name="layout_card_produtos"><item><widget class="QLabel" name="texto_card_produtos"><property name="text"><string>Produtos cadastrados</string></property></widget></item><item><widget class="QLabel" name="lbl_qtd_produtos"><property name="text"><string>0</string></property></widget></item></layout></widget></item>
+         <item><widget class="QFrame" name="card_vendas"><property name="frameShape"><enum>QFrame::StyledPanel</enum></property><layout class="QVBoxLayout" name="layout_card_vendas"><item><widget class="QLabel" name="texto_card_vendas"><property name="text"><string>Vendas realizadas</string></property></widget></item><item><widget class="QLabel" name="lbl_qtd_vendas"><property name="text"><string>0</string></property></widget></item></layout></widget></item>
+         <item><widget class="QFrame" name="card_total"><property name="frameShape"><enum>QFrame::StyledPanel</enum></property><layout class="QVBoxLayout" name="layout_card_total"><item><widget class="QLabel" name="texto_card_total"><property name="text"><string>Total vendido</string></property></widget></item><item><widget class="QLabel" name="lbl_total_vendido_inicio"><property name="text"><string>R$ 0,00</string></property></widget></item></layout></widget></item>
+        </layout></item>
+        <item><widget class="QLabel" name="titulo_atalhos"><property name="text"><string>Atalhos</string></property></widget></item>
+        <item><layout class="QHBoxLayout" name="layout_atalhos"><item><widget class="QPushButton" name="btn_atalho_produtos"><property name="text"><string>Cadastrar produto</string></property></widget></item><item><widget class="QPushButton" name="btn_atalho_vendas"><property name="text"><string>Nova venda</string></property></widget></item></layout></item>
+        <item><spacer name="spacer_inicio"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pagina_produtos">
+       <layout class="QVBoxLayout" name="layout_produtos_pagina">
+        <item><widget class="QLabel" name="titulo_produtos"><property name="text"><string>Produtos</string></property></widget></item>
+        <item><layout class="QHBoxLayout" name="layout_produtos_conteudo">
+         <item><widget class="QGroupBox" name="grupo_cadastro"><property name="title"><string>Cadastrar produto</string></property><layout class="QFormLayout" name="form_cadastro">
+          <item row="0" column="0"><widget class="QLabel" name="label_codigo"><property name="text"><string>Código</string></property></widget></item><item row="0" column="1"><widget class="QLineEdit" name="txt_codigo"><property name="placeholderText"><string>Ex.: C01</string></property></widget></item>
+          <item row="1" column="0"><widget class="QLabel" name="label_nome"><property name="text"><string>Nome</string></property></widget></item><item row="1" column="1"><widget class="QLineEdit" name="txt_nome"><property name="placeholderText"><string>Nome do produto</string></property></widget></item>
+          <item row="2" column="0"><widget class="QLabel" name="label_preco"><property name="text"><string>Preço (R$)</string></property></widget></item><item row="2" column="1"><widget class="QLineEdit" name="txt_preco"><property name="placeholderText"><string>Ex.: 8,50</string></property></widget></item>
+          <item row="3" column="0"><widget class="QLabel" name="label_tipo"><property name="text"><string>Vendido por</string></property></widget></item><item row="3" column="1"><layout class="QHBoxLayout" name="layout_tipo"><item><widget class="QRadioButton" name="rad_quilo"><property name="text"><string>Quilo</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QRadioButton" name="rad_unidade"><property name="text"><string>Unidade</string></property></widget></item></layout></item>
+          <item row="4" column="0" colspan="2"><widget class="QPushButton" name="btn_cadastrar"><property name="text"><string>Cadastrar produto</string></property></widget></item>
+         </layout></widget></item>
+         <item><widget class="QGroupBox" name="grupo_lista_produtos"><property name="title"><string>Produtos cadastrados</string></property><layout class="QVBoxLayout" name="layout_lista_produtos"><item><widget class="QLineEdit" name="txt_busca"><property name="placeholderText"><string>Buscar pelo nome...</string></property></widget></item><item><widget class="QListWidget" name="lst_produtos"/></item><item><widget class="QPushButton" name="btn_remover"><property name="text"><string>Remover selecionado</string></property></widget></item></layout></widget></item>
+        </layout></item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pagina_vendas">
+       <layout class="QVBoxLayout" name="layout_vendas_pagina">
+        <item><widget class="QLabel" name="titulo_vendas"><property name="text"><string>Nova venda</string></property></widget></item>
+        <item><layout class="QHBoxLayout" name="layout_vendas_conteudo">
+         <item><widget class="QGroupBox" name="grupo_adicionar"><property name="title"><string>Adicionar item</string></property><layout class="QFormLayout" name="form_adicionar"><item row="0" column="0"><widget class="QLabel" name="label_produto"><property name="text"><string>Produto</string></property></widget></item><item row="0" column="1"><widget class="QComboBox" name="cmb_produto"/></item><item row="1" column="0"><widget class="QLabel" name="label_quantidade"><property name="text"><string>Quantidade</string></property></widget></item><item row="1" column="1"><widget class="QLineEdit" name="txt_quantidade"><property name="placeholderText"><string>Ex.: 0,75 ou 2</string></property></widget></item><item row="2" column="0" colspan="2"><widget class="QPushButton" name="btn_adicionar_item"><property name="text"><string>Adicionar item</string></property></widget></item><item row="3" column="0"><widget class="QLabel" name="label_pagamento"><property name="text"><string>Pagamento</string></property></widget></item><item row="3" column="1"><widget class="QComboBox" name="cmb_pagamento"/></item><item row="4" column="0"><widget class="QLabel" name="label_total_venda"><property name="text"><string>Total da venda</string></property></widget></item><item row="4" column="1"><widget class="QLabel" name="lbl_total"><property name="text"><string>R$ 0,00</string></property></widget></item><item row="5" column="0" colspan="2"><widget class="QPushButton" name="btn_finalizar"><property name="text"><string>Finalizar venda</string></property></widget></item><item row="6" column="0" colspan="2"><widget class="QPushButton" name="btn_cancelar"><property name="text"><string>Cancelar venda</string></property></widget></item></layout></widget></item>
+         <item><widget class="QGroupBox" name="grupo_itens"><property name="title"><string>Itens da venda</string></property><layout class="QVBoxLayout" name="layout_itens"><item><widget class="QListWidget" name="lst_itens"/></item><item><widget class="QPushButton" name="btn_remover_item"><property name="text"><string>Remover item selecionado</string></property></widget></item></layout></widget></item>
+        </layout></item>
+        <item><widget class="QLabel" name="lbl_total_vendido"><property name="text"><string>Total vendido: R$ 0,00</string></property></widget></item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar"/><widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/><connections/>
+</ui>
